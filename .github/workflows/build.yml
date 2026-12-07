@@ -1,0 +1,45 @@
+name: Sacchazine Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install XML validator
+        run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build CSS and XML
+        run: npm run build
+
+      - name: Basic validation
+        run: npm run validate
+
+      - name: XML well-formedness
+        run: xmllint --noout build/sacchazine.xml
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sacchazine-v1.0
+          path: build/sacchazine.xml

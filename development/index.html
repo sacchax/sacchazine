@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sacchazine Development Preview</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--sc-bg:#FAF9F6;--sc-text:#191919}
+    [data-theme=dark]{--sc-bg:#17151D;--sc-text:#F5F1EA}
+    body{background:var(--sc-bg);color:var(--sc-text);font-family:"DM Sans",sans-serif}
+  </style>
+</head>
+<body>
+  <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-6">
+    <div class="font-['Space_Grotesk'] text-3xl font-bold">SACCHAZINE<span class="text-coral">.</span></div>
+    <button id="theme" class="rounded-full border px-4 py-2">Toggle theme</button>
+  </header>
+  <main class="mx-auto max-w-7xl px-5 py-8">
+    <section class="grid grid-cols-1 gap-5 md:grid-cols-12">
+      <article class="rounded-3xl bg-violet p-8 text-white md:col-span-7">
+        <p class="text-xs font-bold uppercase tracking-[.2em]">Cover story</p>
+        <h1 class="mt-5 font-['DM_Serif_Display'] text-5xl leading-tight md:text-7xl">A colorful world of stories.</h1>
+        <p class="mt-5 max-w-lg">Ideas, culture, technology and the stories shaping tomorrow.</p>
+        <div class="mt-8 aspect-video rounded-2xl bg-white/20"></div>
+      </article>
+      <div class="flex flex-col gap-5 md:col-span-5">
+        <article class="rounded-3xl bg-sunshine p-7 text-ink">
+          <p class="text-xs font-bold uppercase tracking-widest">Editor's pick</p>
+          <h2 class="mt-4 font-['Space_Grotesk'] text-3xl font-bold">The art of thinking differently.</h2>
+        </article>
+        <article class="rounded-3xl bg-mint p-7 text-ink">
+          <p class="text-xs font-bold uppercase tracking-widest">Trending</p>
+          <h2 class="mt-4 font-['Space_Grotesk'] text-3xl font-bold">What's next for the digital world?</h2>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.getElementById('theme').addEventListener('click',()=> {
+      document.documentElement.dataset.theme =
+        document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+  </script>
+</body>
+</html>

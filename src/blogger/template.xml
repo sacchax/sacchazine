@@ -1,0 +1,149 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html b:version='2'
+      class='v2'
+      expr:dir='data:blog.languageDirection'
+      xmlns='http://www.w3.org/1999/xhtml'
+      xmlns:b='http://www.google.com/2005/gml/b'
+      xmlns:data='http://www.google.com/2005/gml/data'
+      xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <b:include data='blog' name='all-head-content'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <meta content='#FAF9F6' name='theme-color'/>
+  <title><data:blog.pageTitle/></title>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap' rel='stylesheet'/>
+  <b:skin><![CDATA[
+__SACCHAZINE_CSS__
+  ]]></b:skin>
+</head>
+<body>
+  <div class='min-h-screen'>
+    <div class='bg-ink px-4 py-2 text-center text-xs font-semibold tracking-wide text-white'>
+      <b:section id='scAnnouncement' class='announcement-section' name='Announcement' maxwidgets='1' showaddelement='yes'>
+        <b:widget id='HTML1' type='HTML' title='Announcement' locked='false' visible='true'/>
+      </b:section>
+    </div>
+
+    <header class='border-b border-[var(--sc-border)] bg-[var(--sc-bg)]'>
+      <div class='mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-5 md:px-8'>
+        <div class='font-brand text-2xl font-bold tracking-tight md:text-4xl'>
+          <b:section id='scBrand' class='brand-section' name='Brand' maxwidgets='1' showaddelement='no'>
+            <b:widget id='Header1' type='Header' title='Sacchazine Brand' locked='true' visible='true'/>
+          </b:section>
+        </div>
+        <nav class='hidden items-center gap-6 text-sm font-semibold md:flex' aria-label='Main navigation'>
+          <b:section id='scNavigation' class='navigation-section' name='Main Navigation' maxwidgets='1' showaddelement='yes'>
+            <b:widget id='LinkList1' type='LinkList' title='Main Navigation' locked='false' visible='true'/>
+          </b:section>
+        </nav>
+        <div class='flex items-center gap-3'>
+          <button class='rounded-full border border-[var(--sc-border)] px-3 py-2 text-sm' id='scThemeToggle' type='button' aria-label='Toggle color theme'>◐</button>
+          <button class='rounded-full border border-[var(--sc-border)] px-3 py-2 text-sm md:hidden' id='scMenuToggle' type='button' aria-expanded='false' aria-controls='scMobileNav'>Menu</button>
+        </div>
+      </div>
+      <div class='hidden border-t border-[var(--sc-border)] px-4 py-4 md:hidden' id='scMobileNav'>
+        <b:section id='scMobileNavigation' class='mobile-navigation-section' name='Mobile Navigation' maxwidgets='1' showaddelement='no'>
+          <b:widget id='LinkList2' type='LinkList' title='Mobile Navigation' locked='false' visible='true'/>
+        </b:section>
+      </div>
+    </header>
+
+    <main class='mx-auto max-w-7xl px-4 py-8 md:px-8 md:py-12'>
+      <b:if cond='data:blog.pageType == "index"'>
+        <section class='mb-10 grid grid-cols-1 gap-5 md:grid-cols-12' aria-label='Featured stories'>
+          <div class='rounded-3xl bg-violet p-6 text-white md:col-span-7 md:p-10'>
+            <p class='mb-4 text-xs font-bold uppercase tracking-[0.2em]'>The daily edit</p>
+            <h1 class='font-display text-4xl leading-tight md:text-6xl'>A colorful world of stories.</h1>
+            <p class='mt-4 max-w-lg text-sm text-white/90 md:text-base'>Ideas, culture, technology and the stories shaping tomorrow.</p>
+            <div class='mt-8 rounded-2xl bg-white/15 p-5'>
+              <b:section id='scFeatured' class='featured-section' name='Cover Story' maxwidgets='1' showaddelement='yes'>
+                <b:widget id='FeaturedPost1' type='FeaturedPost' title='Cover Story' locked='false' visible='true'/>
+              </b:section>
+            </div>
+          </div>
+          <div class='flex flex-col gap-5 md:col-span-5'>
+            <div class='rounded-3xl bg-sunshine p-6 text-ink'>
+              <p class='text-xs font-bold uppercase tracking-[0.2em]'>Editor's picks</p>
+              <b:section id='scEditors' class='editors-section' name='Editors Picks' maxwidgets='2' showaddelement='yes'>
+                <b:widget id='FeaturedPost2' type='FeaturedPost' title='Editors Pick 1' locked='false' visible='true'/>
+                <b:widget id='FeaturedPost3' type='FeaturedPost' title='Editors Pick 2' locked='false' visible='true'/>
+              </b:section>
+            </div>
+            <div class='rounded-3xl bg-mint p-6 text-ink'>
+              <p class='text-xs font-bold uppercase tracking-[0.2em]'>Trending now</p>
+              <b:section id='scTrending' class='trending-section' name='Trending Stories' maxwidgets='1' showaddelement='yes'>
+                <b:widget id='PopularPosts1' type='PopularPosts' title='Trending Stories' locked='false' visible='true'/>
+              </b:section>
+            </div>
+          </div>
+        </section>
+      </b:if>
+
+      <section class='grid grid-cols-1 gap-8 lg:grid-cols-12'>
+        <div class='min-w-0 lg:col-span-8'>
+          <b:section id='scMain' class='main-section' name='Main Content' maxwidgets='1' showaddelement='no'>
+            <b:widget id='Blog1' type='Blog' title='Blog Posts' locked='true' visible='true'/>
+          </b:section>
+        </div>
+        <aside class='lg:col-span-4'>
+          <div class='rounded-3xl bg-[var(--sc-surface)] p-6'>
+            <h2 class='mb-4 font-brand text-xl font-bold'>Explore categories</h2>
+            <b:section id='scCategories' class='categories-section' name='Categories' maxwidgets='1' showaddelement='yes'>
+              <b:widget id='Label1' type='Label' title='Categories' locked='false' visible='true'/>
+            </b:section>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class='mt-12 bg-deep-plum px-4 py-12 text-white'>
+      <div class='mx-auto max-w-7xl md:px-8'>
+        <div class='font-brand text-3xl font-bold'>SACCHAZINE<span class='text-coral'>.</span></div>
+        <p class='mt-2 text-sm text-white/70'>A colorful world of stories.</p>
+        <b:section id='scFooter' class='footer-section' name='Footer Links' maxwidgets='2' showaddelement='yes'>
+          <b:widget id='LinkList3' type='LinkList' title='Footer Navigation' locked='false' visible='true'/>
+          <b:widget id='HTML2' type='HTML' title='Social Links' locked='false' visible='true'/>
+        </b:section>
+        <p class='mt-8 border-t border-white/20 pt-5 text-xs text-white/60'>© <data:blog.title/>. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function () {
+    var root = document.documentElement;
+    var toggle = document.getElementById('scThemeToggle');
+    var menuButton = document.getElementById('scMenuToggle');
+    var mobileNav = document.getElementById('scMobileNav');
+
+    try {
+      var saved = localStorage.getItem('sacchazine-theme');
+      var preferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.setAttribute('data-theme', saved || (preferred ? 'dark' : 'light'));
+    } catch (e) {
+      root.setAttribute('data-theme', 'light');
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('sacchazine-theme', next); } catch (e) {}
+      });
+    }
+
+    if (menuButton && mobileNav) {
+      menuButton.addEventListener('click', function () {
+        var open = mobileNav.classList.toggle('hidden') === false;
+        menuButton.setAttribute('aria-expanded', String(open));
+      });
+    }
+  }());
+  //]]>
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+/* Scan all authored markup that may contain Tailwind utility classes. */
+@source "../blogger";
+@source "../../development";
+
+@theme {
+  --color-coral: #FF5C5C;
+  --color-violet: #8B72F8;
+  --color-sunshine: #FFBD4A;
+  --color-mint: #43C9AA;
+  --color-blue: #4C9CF5;
+  --color-pink: #F080B4;
+
+  --color-paper: #FAF9F6;
+  --color-ink: #191919;
+  --color-deep-plum: #17151D;
+
+  --font-display: "DM Serif Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-brand: "Space Grotesk", sans-serif;
+}
+
+/* Theme tokens used by non-utility Blogger components. */
+:root {
+  color-scheme: light;
+  --sc-bg: #FAF9F6;
+  --sc-surface: #FFFFFF;
+  --sc-text: #191919;
+  --sc-muted: #77716A;
+  --sc-border: #E8E4DE;
+  --sc-accent: #FF5C5C;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --sc-bg: #17151D;
+  --sc-surface: #211E29;
+  --sc-text: #F5F1EA;
+  --sc-muted: #AAA4B3;
+  --sc-border: #383341;
+  --sc-accent: #FF7777;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--sc-bg);
+  color: var(--sc-text);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; }
