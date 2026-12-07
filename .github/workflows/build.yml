@@ -1,3 +1,4 @@
+
 name: Sacchazine Build
 
 on:
@@ -7,39 +8,49 @@ on:
     branches: [main]
   workflow_dispatch:
 
+concurrency:
+  group: sacchazine-build-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   build:
+    name: Build Blogger template
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
-      - name: Checkout
+      - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install XML validator
-        run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libxml2-utils
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
-      - name: Build CSS and XML
+      - name: Build CSS and Blogger XML
         run: npm run build
 
-      - name: Basic validation
+      - name: Run project validation
         run: npm run validate
 
-      - name: XML well-formedness
+      - name: Validate XML syntax
         run: xmllint --noout build/sacchazine.xml
 
-      - name: Upload artifact
+      - name: Upload Blogger template
         uses: actions/upload-artifact@v4
         with:
           name: sacchazine-v1.0
           path: build/sacchazine.xml
+          if-no-files-found: error
+          retention-days: 14
